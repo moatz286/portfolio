@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import { ACCENT, AMBER, BG, PANEL, LINE, TEXT, MUTED } from "./theme";
+import { Eyebrow, Roi } from "./ui";
+import { PROJECTS } from "./projects";
 
 /* ============================================================
    MUTAZ EISSA — PORTFOLIO
@@ -8,14 +11,6 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
    cyan annotation accent, amber highlight, mono metadata tags,
    corner-bracket ROI frames, and a slow diagnostic scan sweep.
    ============================================================ */
-
-const ACCENT = "#3BE3FF";   // cyan — viewer annotation color
-const AMBER = "#FFC24B";    // amber — measurement highlight
-const BG = "#070B12";
-const PANEL = "#0C1420";
-const LINE = "#1A2736";
-const TEXT = "#E8EFF6";
-const MUTED = "#93A3B5";
 
 /* ---------- Data (from CV) ---------- */
 
@@ -97,81 +92,6 @@ const SERVICES = [
   },
 ];
 
-const PROJECTS = [
-  {
-    name: "Sudarad — Teleradiology Platform",
-    tag: "(0008,1030) FLAGSHIP",
-    desc: "Cloud platform connecting medical centers with radiologists: DICOM ingestion from multiple scanner types, secure OHIF-based image viewing, chunked background uploads and role-based workflows.",
-    stack: ["React", "NestJS", "Flutter", "GCP", "DICOM"],
-    live: "#",
-    code: "#",
-    featured: true,
-  },
-  {
-    name: "Back in 249",
-    tag: "(0008,1030) SOCIAL",
-    desc: "Image-sharing social app for the Sudanese diaspora — scrollable feed, uploads, auth and search, tuned for performance and a clean UX.",
-    stack: ["Flutter", "Firebase", "Firestore"],
-    img: "https://moatz286.github.io/cv/assets/img/portfolio/8-HPsR6bElpLSrS1q.png",
-    live: "https://back-in-249.web.app",
-    code: "https://github.com/moatz286",
-  },
-  {
-    name: "Shifa — Healthcare App",
-    tag: "(0008,1030) HEALTH",
-    desc: "Connects patients with medical services: appointment booking, patient profiles and real-time notifications via Firebase Cloud Messaging.",
-    stack: ["Flutter", "Firebase", "FCM"],
-    img: "https://moatz286.github.io/cv/assets/img/portfolio/shifa_3.jpg",
-    live: "https://moatz286.github.io/cv/shifa.html",
-    code: "https://github.com/moatz286",
-  },
-  {
-    name: "Sa3i — Service Marketplace",
-    tag: "(0008,1030) MARKETPLACE",
-    desc: "Marketplace linking users with local service providers — Node.js/Express API for listings and bookings, with secure multi-role Firebase Auth.",
-    stack: ["Flutter", "Node.js", "Express", "Firebase"],
-    img: "https://moatz286.github.io/cv/assets/img/portfolio/sa3i.png",
-    live: "https://moatz286.github.io/cv/sa3i.html",
-    code: "https://github.com/moatz286",
-  },
-  {
-    name: "Smart Home Controller",
-    tag: "(0008,1030) IOT",
-    desc: "Remote monitoring & control of smart home devices: biometric login, per-device panels, dashboard and an energy usage tracker.",
-    stack: ["Flutter", "Firebase RTDB", "IoT"],
-    img: "https://moatz286.github.io/cv/assets/img/portfolio/faceID-2.png",
-    live: "https://moatz286.github.io/cv/smartHome.html",
-    code: "https://github.com/moatz286",
-  },
-  {
-    name: "Farhati",
-    tag: "(0008,1030) MOBILE",
-    desc: "Mobile app built with Flutter — one of my earlier client deliveries. Full details and screenshots on the project page.",
-    stack: ["Flutter", "Firebase"],
-    img: "https://moatz286.github.io/cv/assets/img/portfolio/farhati_1.jpg",
-    live: "https://moatz286.github.io/cv/farhati.html",
-    code: "https://github.com/moatz286",
-  },
-  {
-    name: "Ash's Store",
-    tag: "(0008,1030) WEB",
-    desc: "E-commerce storefront built as a full-stack web project — product listings, browsing and ordering flow.",
-    stack: ["Web", "Full-Stack"],
-    img: "https://moatz286.github.io/cv/assets/img/portfolio/ash.jpg",
-    live: "https://moatz286.github.io/cv/ash.html",
-    code: "https://github.com/moatz286",
-  },
-  {
-    name: "Arabic Gate",
-    tag: "(0008,1030) WEB",
-    desc: "Web platform project — details and visuals on the project page.",
-    stack: ["Web", "Full-Stack"],
-    img: "https://moatz286.github.io/cv/assets/img/portfolio/about_gate.jpeg",
-    live: "https://moatz286.github.io/cv/gate.html",
-    code: "https://github.com/moatz286",
-  },
-];
-
 const TIMELINE = [
   {
     role: "Freelance Flutter & Full-Stack Developer",
@@ -222,32 +142,6 @@ const TIMELINE = [
   },
 ];
 
-/* ---------- Small building blocks ---------- */
-
-/** Mono DICOM-style section eyebrow, e.g. "(0010,0010) ABOUT" */
-function Eyebrow({ tag, children }) {
-  return (
-    <div className="eyebrow">
-      <span className="eyebrow-tag">{tag}</span>
-      <span className="eyebrow-line" />
-      <span>{children}</span>
-    </div>
-  );
-}
-
-/** Corner-bracket ROI frame wrapper (the signature device) */
-function Roi({ children, className = "", style = {} }) {
-  return (
-    <div className={`roi ${className}`} style={style}>
-      <span className="roi-c roi-tl" />
-      <span className="roi-c roi-tr" />
-      <span className="roi-c roi-bl" />
-      <span className="roi-c roi-br" />
-      {children}
-    </div>
-  );
-}
-
 /* ---------- Main component ---------- */
 
 export default function Portfolio() {
@@ -272,6 +166,13 @@ export default function Portfolio() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
+  }, []);
+
+  /* Land on the right section when arriving via a #section hash
+     (e.g. returning here from a project detail page). */
+  useEffect(() => {
+    const id = window.location.hash.replace("#", "");
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
   }, []);
 
   /* Hero particles (fixed positions per mount) */
@@ -886,8 +787,15 @@ export default function Portfolio() {
                   ))}
                 </div>
                 <div className="proj-links">
-                  <a className="proj-link" href={p.live} target="_blank" rel="noreferrer">LIVE DEMO ↗</a>
-                  <a className="proj-link" href={p.code} target="_blank" rel="noreferrer">GITHUB ↗</a>
+                  {p.slug && (
+                    <a className="proj-link" href={`#/project/${p.slug}`}>PROJECT DETAILS ↗</a>
+                  )}
+                  {p.live && p.live !== "#" && (
+                    <a className="proj-link" href={p.live} target="_blank" rel="noreferrer">LIVE DEMO ↗</a>
+                  )}
+                  {p.code && p.code !== "#" && (
+                    <a className="proj-link" href={p.code} target="_blank" rel="noreferrer">GITHUB ↗</a>
+                  )}
                 </div>
               </Roi>
             ))}
