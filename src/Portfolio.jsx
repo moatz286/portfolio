@@ -14,6 +14,8 @@ import { PROJECTS } from "./projects";
 
 /* ---------- Data (from CV) ---------- */
 
+const EMAIL = "azizaalrhman@gmail.com";
+
 const NAV = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
@@ -26,12 +28,12 @@ const NAV = [
 const FOCUS_AREAS = [
   {
     title: "Cross-Platform Mobile",
-    body: "6+ production Flutter apps for Android & iOS — social, IoT, marketplace and healthcare products built end-to-end.",
+    body: "6+ production Flutter apps for Android & iOS — social, IoT, e-commerce and healthcare products built end-to-end.",
     icon: "📱",
   },
   {
     title: "Health-Tech Systems",
-    body: "Teleradiology & clinical platforms: DICOM pipelines, medical imaging viewers, appointment systems and patient data flows.",
+    body: "Teleradiology & clinical platforms: DICOM pipelines, medical imaging viewers, home-visit care and patient data flows.",
     icon: "🩻",
   },
   {
@@ -55,17 +57,17 @@ const SKILL_GROUPS = [
   {
     key: "frontend",
     label: "Frontend",
-    skills: ["React.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "UI/UX Design"],
+    skills: ["React.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Next.js", "UI/UX Design"],
   },
   {
     key: "backend",
     label: "Backend",
-    skills: ["Node.js", "NestJS", "Python / Django", "PHP", "REST APIs", "SQL", "MongoDB"],
+    skills: ["Node.js", "NestJS", "Python / Django", "PHP", "REST APIs", "PostgreSQL", "MySQL", "MongoDB", "JWT / RBAC"],
   },
   {
     key: "tools",
     label: "Cloud & Tools",
-    skills: ["Google Cloud", "Cloud Run", "Docker", "Git / GitHub", "Odoo ERP", "Terraform"],
+    skills: ["Google Cloud", "Cloud Run", "Docker", "Git / GitHub", "Odoo ERP", "Terraform", "DICOM / OHIF"],
   },
 ];
 
@@ -142,6 +144,12 @@ const TIMELINE = [
   },
 ];
 
+const EDUCATION = {
+  title: "Technical Diploma — Information Technology",
+  org: "Neelain University, College of Computer Science & IT · Khartoum",
+  dates: "2015 — 2018",
+};
+
 /* ---------- Main component ---------- */
 
 export default function Portfolio() {
@@ -149,7 +157,7 @@ export default function Portfolio() {
   const [filter, setFilter] = useState("all");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [draft, setDraft] = useState(null);
 
   /* Scroll-reveal: observe .rv elements, add .rv-in when visible */
   useEffect(() => {
@@ -193,14 +201,27 @@ export default function Portfolio() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  /* Contact form validation (visual only — no backend wired) */
+  /* The site has no backend, so the form opens the visitor's own email app
+     with the message filled in. We can't tell whether that worked, so the
+     confirmation says what to do next and offers Gmail as a fallback. */
   const submitForm = () => {
     const e = {};
     if (!form.name.trim()) e.name = "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email address.";
     if (form.message.trim().length < 10) e.message = "Message should be at least 10 characters.";
     setErrors(e);
-    if (Object.keys(e).length === 0) setSent(true);
+    if (Object.keys(e).length > 0) return;
+
+    const subject = encodeURIComponent(`Portfolio message from ${form.name.trim()}`);
+    const body = encodeURIComponent(
+      `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`.replace(/\n/g, "\r\n")
+    );
+    const mailto = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setDraft({
+      mailto,
+      gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${subject}&body=${body}`,
+    });
+    window.location.href = mailto;
   };
 
   const visibleGroups =
@@ -484,6 +505,7 @@ export default function Portfolio() {
           border-bottom: 1px solid var(--line);
           background: #05080D;
         }
+        @media (min-width: 720px) { .proj-card.featured .proj-img-wrap { height: 420px; } }
         .proj-img {
           width: 100%; height: 100%; object-fit: cover; object-position: top;
           filter: saturate(0.9);
@@ -499,7 +521,7 @@ export default function Portfolio() {
           color: var(--accent); border: 1px solid rgba(59,227,255,0.3);
           border-radius: 999px; padding: 3px 10px;
         }
-        .proj-links { display: flex; gap: 18px; padding-top: 4px; }
+        .proj-links { display: flex; flex-wrap: wrap; gap: 10px 18px; padding-top: 4px; }
         .proj-link {
           font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 0.06em;
           color: var(--text); text-decoration: none;
@@ -581,6 +603,9 @@ export default function Portfolio() {
         }
         .sent-box .mono { display: block; color: var(--muted); font-size: 12px; margin-top: 8px; }
 
+        .sent-actions { justify-content: center; margin-top: 20px; }
+        .sent-actions .btn { font-size: 13px; padding: 10px 18px; text-decoration: none; }
+
         /* ---- Footer ---- */
         footer {
           border-top: 1px solid var(--line);
@@ -658,7 +683,7 @@ export default function Portfolio() {
             mobile products, <span className="hl">end to end</span>.
           </h1>
           <p className="hero-sub">
-            I'm <b>Mutaz Eissa</b> — a Flutter & full-stack developer with <b>4+ years</b> of experience
+            I'm <b>Mutaz Eissa</b> — a Flutter & full-stack developer with <b>5+ years</b> of experience
             shipping cross-platform apps and cloud systems. From medical imaging platforms to social
             apps, I take products from <b>requirements to deployment</b>, solo when needed.
           </p>
@@ -690,7 +715,7 @@ export default function Portfolio() {
                 front-end and Google Cloud infrastructure.
               </p>
               <p>
-                Before that: 6+ Flutter apps across social media, IoT, marketplaces and health,
+                Before that: 6+ Flutter apps across social media, IoT, e-commerce and health,
                 plus years of hands-on systems work that taught me how software behaves in the
                 real world — on real hardware, on unreliable networks, for real users.
               </p>
@@ -790,10 +815,13 @@ export default function Portfolio() {
                   {p.slug && (
                     <a className="proj-link" href={`#/project/${p.slug}`}>PROJECT DETAILS ↗</a>
                   )}
-                  {p.live && p.live !== "#" && (
-                    <a className="proj-link" href={p.live} target="_blank" rel="noreferrer">LIVE DEMO ↗</a>
+                  {p.live && (
+                    <a className="proj-link" href={p.live} target="_blank" rel="noreferrer">LIVE SITE ↗</a>
                   )}
-                  {p.code && p.code !== "#" && (
+                  {(p.links || []).map((l) => (
+                    <a className="proj-link" key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+                  ))}
+                  {p.code && (
                     <a className="proj-link" href={p.code} target="_blank" rel="noreferrer">GITHUB ↗</a>
                   )}
                 </div>
@@ -828,6 +856,16 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ============ Education ============ */}
+      <section id="education">
+        <div className="wrap rv">
+          <Eyebrow tag="(0008,0080)">Education</Eyebrow>
+          <span className="tl-dates">{EDUCATION.dates}</span>
+          <h2 className="h2" style={{ fontSize: 22, margin: "4px 0 2px" }}>{EDUCATION.title}</h2>
+          <div className="tl-org">{EDUCATION.org}</div>
+        </div>
+      </section>
+
       {/* ============ Contact ============ */}
       <section id="contact">
         <div className="wrap">
@@ -842,8 +880,8 @@ export default function Portfolio() {
                 health-tech, mobile and full-stack systems. I usually reply within a day.
               </p>
               <div className="contact-links">
-                <a className="contact-link" href="mailto:azizaalrhman@gmail.com">
-                  <span className="k">EMAIL</span> azizaalrhman@gmail.com
+                <a className="contact-link" href={`mailto:${EMAIL}`}>
+                  <span className="k">EMAIL</span> {EMAIL}
                 </a>
                 <a className="contact-link" href="https://github.com/moatz286" target="_blank" rel="noreferrer">
                   <span className="k">GITHUB</span> github.com/moatz286
@@ -863,10 +901,17 @@ export default function Portfolio() {
               </div>
             </div>
             <div className="rv">
-              {sent ? (
+              {draft ? (
                 <Roi className="sent-box">
-                  Message received — thank you!
-                  <span className="mono">STATUS: TRANSMITTED · I'll get back to you shortly.</span>
+                  <div role="status">
+                    One more step: press send in your email app.
+                    <span className="mono">Your message is filled in and ready. If nothing opened, use Gmail or write to {EMAIL}.</span>
+                  </div>
+                  <div className="cta-row sent-actions">
+                    <a className="btn btn-solid" href={draft.gmail} target="_blank" rel="noreferrer">OPEN IN GMAIL</a>
+                    <a className="btn btn-ghost" href={draft.mailto}>TRY EMAIL APP AGAIN</a>
+                    <button className="btn btn-ghost" onClick={() => setDraft(null)}>EDIT MESSAGE</button>
+                  </div>
                 </Roi>
               ) : (
                 <div>

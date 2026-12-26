@@ -95,13 +95,18 @@ export default function ProjectDetail({ slug }) {
         <div className="wrap">
           <p className="detail-desc">{project.detailDesc || project.desc}</p>
 
-          <div className="cta-row" style={{ marginTop: 26 }}>
-            {project.live && project.live !== "#" && (
+          <div className="cta-row" style={{ marginTop: 26, marginBottom: 40 }}>
+            {project.live && (
               <a className="btn btn-solid" href={project.live} target="_blank" rel="noreferrer">
-                LIVE DEMO ↗
+                LIVE SITE ↗
               </a>
             )}
-            {project.code && project.code !== "#" && (
+            {(project.links || []).map((l) => (
+              <a className="btn btn-ghost" key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                {l.label} ↗
+              </a>
+            ))}
+            {project.code && (
               <a className="btn btn-ghost" href={project.code} target="_blank" rel="noreferrer">
                 GITHUB ↗
               </a>
