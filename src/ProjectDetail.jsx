@@ -124,7 +124,7 @@ export default function ProjectDetail({ slug }) {
                       onClick={() => setLightbox(i)}
                       aria-label={`Open screenshot ${i + 1} full size`}
                     >
-                      <img src={g.src} alt={g.caption || `${project.name} screenshot ${i + 1}`} loading="lazy" />
+                      <img src={g.src} alt={g.caption || `${project.name} screenshot ${i + 1}`} loading="lazy" style={g.position && { objectPosition: g.position }} />
                     </button>
                     {g.caption && <span className="gallery-caption mono">{g.caption}</span>}
                   </Roi>

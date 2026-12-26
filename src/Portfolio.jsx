@@ -800,7 +800,7 @@ export default function Portfolio() {
               <Roi key={p.name} className={`proj-card rv ${p.featured ? "featured" : ""}`}>
                 {p.img && (
                   <div className="proj-img-wrap">
-                    <img className="proj-img" src={p.img} alt={`${p.name} screenshot`} loading="lazy" />
+                    <img className="proj-img" src={p.img} alt={`${p.name} preview`} loading="lazy" style={p.imgPosition && { objectPosition: p.imgPosition }} />
                   </div>
                 )}
                 <span className="proj-tag">{p.tag}</span>

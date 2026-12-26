@@ -50,7 +50,8 @@ export const PROJECTS = [
     tag: "(0008,1030) SOCIAL",
     desc: "Image-sharing social app for the Sudanese diaspora — scrollable feed, uploads, auth and search, tuned for performance and a clean UX.",
     stack: ["Flutter", "Riverpod", "Firebase"],
-    img: "img/portfolio/back-in-249-2.jpg",
+    img: "img/portfolio/back-in-249-cover.jpg",
+    imgPosition: "center",
     live: "https://back-in-249.web.app",
     code: "https://github.com/moatz286/back-in-249",
     links: [
@@ -62,11 +63,13 @@ export const PROJECTS = [
     client: "Own product",
     date: "March 2024 — Present",
     detailDesc:
-      "Back in 249 is a social app where Sudanese people share photos and memories of home. It has a feed that can be filtered by place and date, an interactive map, profiles and following, reactions, search and push notifications, in Arabic and English. Built with Flutter and Riverpod on Firebase, it is on Google Play, with the iOS version in TestFlight.",
+      "Back in 249 is a social app where Sudanese people share photos and memories of home. It has a feed that can be filtered by place and date, an interactive map, profiles and following, reactions, search and push notifications, in Arabic and English. Built with Flutter and Riverpod on Firebase, it is on Google Play, with the iOS version in TestFlight. The current design pairs a Khartoum skyline logo with a teal and sand palette, and hand-drawn Sudanese doodles in the app background.",
     gallery: [
       { src: "img/portfolio/back-in-249-2.jpg", caption: "Feed" },
+      { src: "img/portfolio/back-in-249-6.jpg", caption: "Search" },
       { src: "img/portfolio/back-in-249-3.jpg", caption: "Profile" },
       { src: "img/portfolio/back-in-249-5.jpg", caption: "New memory" },
+      { src: "img/portfolio/back-in-249-7.jpg", caption: "Reactions", position: "bottom" },
       { src: "img/portfolio/back-in-249-4.jpg", caption: "Notifications" },
     ],
   },
