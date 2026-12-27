@@ -15,6 +15,7 @@ import { PROJECTS } from "./projects";
 /* ---------- Data (from CV) ---------- */
 
 const EMAIL = "azizaalrhman@gmail.com";
+const CV_FILE = "Mutaz_Eissa_CV.pdf"; // in /public
 
 const NAV = [
   { id: "about", label: "About" },
@@ -400,7 +401,7 @@ export default function Portfolio() {
         .btn {
           font-family: 'Chakra Petch', sans-serif; font-weight: 600;
           font-size: 15px; letter-spacing: 0.05em;
-          padding: 13px 28px; cursor: pointer;
+          padding: 13px 28px; cursor: pointer; text-decoration: none;
           border: 1px solid var(--accent); border-radius: 3px;
           transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
         }
@@ -690,6 +691,7 @@ export default function Portfolio() {
           <div className="cta-row">
             <button className="btn btn-solid" onClick={() => scrollTo("projects")}>VIEW WORK</button>
             <button className="btn btn-ghost" onClick={() => scrollTo("contact")}>CONTACT ME</button>
+            <a className="btn btn-ghost" href={CV_FILE} download>DOWNLOAD CV</a>
           </div>
         </div>
       </header>
