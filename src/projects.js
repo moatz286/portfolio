@@ -135,6 +135,17 @@ export const PROJECTS = [
     ],
   },
   {
+    name: "Phobia Diagnostics",
+    tag: "(0008,1030) HEALTH",
+    desc: "Health app to support phobia diagnosis and recovery, with separate sign-in for patients and doctors.",
+    stack: ["Flutter", "Firebase", "Firestore"],
+    slug: "phobia-diagnostics",
+    category: "Mobile Development",
+    date: "2022",
+    detailDesc:
+      "Phobia Diagnostics is a health app designed to support the diagnosis of phobias and recovery from them. Patients and doctors sign in separately, and patients have a dedicated diagnosis screen. It uses Firebase, with Firestore as the database.",
+  },
+  {
     name: "Farhati",
     tag: "(0008,1030) MOBILE",
     desc: "Booking app for wedding and event halls: browse venues, reserve a date and review past bookings, in Arabic.",
