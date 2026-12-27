@@ -84,7 +84,7 @@ export const PROJECTS = [
     client: "Fathi Mohammed",
     date: "09 June, 2021",
     detailDesc:
-      "Shifa is an online pharmacy Android application developed with Flutter, using Provider for state management, Firebase for user authentication, Firestore as the database, and Google Maps for location features.",
+      "Shifa is an online pharmacy Android application developed with Flutter, using Firebase for user authentication and Google Maps for location features.",
     gallery: [
       "img/portfolio/shifa-1.jpg",
       "img/portfolio/shifa-2.jpg",
@@ -97,15 +97,15 @@ export const PROJECTS = [
   {
     name: "Sa3i — Online Shopping",
     tag: "(0008,1030) E-COMMERCE",
-    desc: "Shopping app with product categories, search, new releases, offers, favourites and a cart, plus map-based delivery locations.",
-    stack: ["Flutter", "Node.js", "Firebase", "Google Maps"],
+    desc: "Shopping app with product categories, search, new releases, offers, favourites and a cart, with separate buyer and seller screens.",
+    stack: ["Flutter", "Provider"],
     img: "img/portfolio/sa3i-2.jpg",
     slug: "sa3i",
     category: "Mobile Development",
     client: "Al Sa3i E-Commerce",
-    date: "24 December, 2020",
+    date: "2021",
     detailDesc:
-      "Sa3i is an e-commerce Android application for online shopping, developed with Flutter using Provider for state management, Firebase for user authentication, and Google Maps for delivery locations.",
+      "Sa3i is an e-commerce Android application for online shopping, developed with Flutter, using Provider for state management. Buyers browse categories, new releases and offers, save favourites and fill a cart, and sellers have their own store and product screens. Sign-in and sign-up are available in English and Arabic.",
     gallery: [
       "img/portfolio/sa3i-1.png",
       "img/portfolio/sa3i-2.jpg",
