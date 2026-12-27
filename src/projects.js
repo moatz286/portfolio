@@ -24,26 +24,26 @@ export const PROJECTS = [
   {
     name: "RADIUS Billing — Internet Vouchers",
     tag: "(0008,1030) ISP / BILLING",
-    desc: "Multi-tenant platform for ISPs and hotspot operators to sell prepaid internet vouchers, manage resellers, confirm bank-transfer payments and meter usage. In active development.",
-    stack: ["NestJS", "Next.js", "PostgreSQL", "Redis", "FreeRADIUS", "Terraform"],
+    desc: "Multi-tenant platform for ISPs and hotspot operators to sell prepaid internet vouchers, with a web portal and a Flutter point-of-sale app for resellers. In active development.",
+    stack: ["NestJS", "Next.js", "Flutter", "PostgreSQL", "Redis", "FreeRADIUS", "Terraform"],
     slug: "radius-billing",
     category: "Full-Stack & Networking",
     client: "Own product",
     date: "2026 — In development",
     detailDesc:
-      "A prepaid internet billing platform. Providers create plans and vouchers, resellers sell from a prepaid wallet, and FreeRADIUS signs users in on MikroTik routers and enforces their time and data limits. Background workers handle voucher expiry, usage reports and live disconnects, and payment receipts are read with OCR. The backend is NestJS on PostgreSQL and Redis, the web portal is Next.js, and the Google Cloud infrastructure is defined in Terraform.",
+      "A prepaid internet billing platform. Providers create plans and vouchers, resellers sell from a prepaid wallet, and FreeRADIUS signs users in on MikroTik routers and enforces their time and data limits. Background workers handle voucher expiry, usage reports and live disconnects, and payment receipts are read with OCR. Resellers use a Flutter Android app to sell and print vouchers on a Bluetooth printer, run cash shifts and top up their wallet, with safeguards against charging twice on a poor connection. The backend is NestJS on PostgreSQL and Redis, the web portal is Next.js, and the Google Cloud infrastructure is defined in Terraform.",
   },
   {
-    name: "SudaCare — Home-Visit Care",
+    name: "SudaCare — Patient & Technician Apps",
     tag: "(0008,1030) HEALTH",
-    desc: "Flutter app for home-visit technicians to get verified, accept jobs and upload results, backed by a patient identity and consent service. In active development.",
+    desc: "Two Flutter apps: one for patients to view their scans and reports, and one for technicians to manage home visits. In active development.",
     stack: ["Flutter", "Riverpod", "NestJS", "PostgreSQL", "GCP"],
     slug: "sudacare",
     category: "Mobile & Back-End Development",
     client: "Own product",
     date: "2026 — In development",
     detailDesc:
-      "SudaCare brings portable ultrasound and catheter visits to patients at home. Technicians sign in with a phone code, submit their documents for review, set their availability, accept or decline job offers, and update each visit through to uploading results. It runs on a separate NestJS service that holds patient identity and consent, with encrypted identifiers and an access audit log.",
+      "SudaCare is a pair of Flutter apps. In the patient app, people sign in with a phone code to follow their imaging studies, see key images and download the finished report once their center releases it, in Arabic or English. In the technician app, home-visit technicians submit their documents for review, set their availability, accept or decline ultrasound and catheter jobs, and upload results. The patient app connects to the Sudarad platform, and the technician app to a separate NestJS service for patient identity and consent, with encrypted identifiers and an access audit log.",
   },
   {
     name: "Back in 249",

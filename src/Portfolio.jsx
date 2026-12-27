@@ -29,7 +29,7 @@ const NAV = [
 const FOCUS_AREAS = [
   {
     title: "Cross-Platform Mobile",
-    body: "6+ production Flutter apps for Android & iOS — social, IoT, e-commerce and healthcare products built end-to-end.",
+    body: "6+ Flutter apps for Android & iOS — social, IoT, e-commerce and healthcare products built end-to-end.",
     icon: "📱",
   },
   {
